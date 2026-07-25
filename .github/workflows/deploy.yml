@@ -29,6 +29,8 @@ jobs:
 
       - name: Build static export
         run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://trendsmastery-2026.github.io/ebook-website
 
       - uses: actions/configure-pages@v5
 

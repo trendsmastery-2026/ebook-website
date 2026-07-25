@@ -22,17 +22,15 @@ export function SectionHeading({
       )}
     >
       {eyebrow && (
-        <p className="text-sm font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-vermilion">
           {eyebrow}
         </p>
       )}
-      <h2 className="mt-2 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+      <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-balance text-paper sm:text-4xl">
         {title}
       </h2>
       {description && (
-        <p className="mt-4 text-lg text-slate-600 dark:text-slate-400">
-          {description}
-        </p>
+        <p className="mt-4 text-lg text-paper-dim">{description}</p>
       )}
     </div>
   );

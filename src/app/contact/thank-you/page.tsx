@@ -5,25 +5,43 @@ import { ButtonLink } from "@/components/ui/button";
 import { CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Message Sent",
-  description: "Thanks for reaching out — we'll reply within the hour.",
+  title: "Message Sent — Here's Your Code",
+  description: "Thanks for reaching out — here's your 15% welcome code, and we'll reply within the hour.",
+  alternates: { canonical: "/contact/thank-you" },
+  robots: { index: false, follow: true },
 };
 
 export default function ContactThankYouPage() {
   return (
-    <Container className="py-16 sm:py-24">
-      <Card className="mx-auto flex max-w-md flex-col items-center gap-4 p-8 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 dark:bg-emerald-950">
-          <CheckCircle2 className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
-        </div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-          Message sent
-        </h1>
-        <p className="text-slate-600 dark:text-slate-400">
-          Thanks for reaching out. A real person will reply within the hour.
-        </p>
-        <ButtonLink href="/">Back to Home</ButtonLink>
-      </Card>
-    </Container>
+    <div className="ink-wash flex min-h-[70vh] items-center bg-lacquer py-16 sm:py-24">
+      <Container>
+        <Card className="mx-auto flex max-w-md flex-col items-center gap-4 p-8 text-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-vermilion/10">
+            <CheckCircle2 className="h-6 w-6 text-vermilion" />
+          </div>
+          <h1 className="font-display text-2xl font-semibold text-ink">
+            Message sent
+          </h1>
+          <p className="text-ink/60">
+            Thanks for reaching out. A real person will reply within the
+            hour — keep an eye on your inbox.
+          </p>
+
+          <div className="seal-tag w-full border border-gold/40 bg-gold/10 px-4 py-4">
+            <p className="text-xs font-semibold uppercase tracking-widest text-ink/50">
+              Your welcome code
+            </p>
+            <p className="mt-1 font-mono text-2xl font-bold tracking-wider text-ink">
+              JIANGHU15
+            </p>
+            <p className="mt-1 text-xs text-ink/50">15% off your first order</p>
+          </div>
+
+          <ButtonLink href="/" className="mt-2">
+            Back to Home
+          </ButtonLink>
+        </Card>
+      </Container>
+    </div>
   );
 }

@@ -17,12 +17,12 @@ export default function Error({
   }, [error]);
 
   return (
-    <Container className="flex flex-col items-center py-24 text-center">
-      <AlertTriangle className="h-10 w-10 text-amber-500" />
-      <h1 className="mt-4 text-3xl font-bold text-slate-900 dark:text-white">
+    <Container className="ink-wash flex flex-col items-center bg-lacquer py-24 text-center">
+      <AlertTriangle className="h-10 w-10 text-gold" />
+      <h1 className="mt-4 font-display text-3xl font-semibold text-paper">
         Something went wrong
       </h1>
-      <p className="mt-2 max-w-md text-slate-600 dark:text-slate-400">
+      <p className="mt-2 max-w-md text-paper-dim">
         An unexpected error occurred. Please try again, or head back to the
         homepage.
       </p>

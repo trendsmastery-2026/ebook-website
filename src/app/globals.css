@@ -1,10 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
-  --surface: #f8fafc;
-  --border: #e2e8f0;
+  /* Vermilion Press — lacquer, rice paper, and seal-ink palette.
+     Fixed dark canvas by design: this is a brand identity, not a
+     light/dark preference toggle. */
+  --color-lacquer: #150e0c;
+  --color-lacquer-soft: #201512;
+  --color-lacquer-line: #35241d;
+  --color-vermilion: #e1442a;
+  --color-vermilion-deep: #a82f1c;
+  --color-gold: #c9a227;
+  --color-gold-soft: #e8cd6c;
+  --color-paper: #efe6d3;
+  --color-paper-dim: #cdbfa0;
+  --color-ink: #17130f;
+  --color-jade: #3f6259;
+
+  --background: var(--color-lacquer);
+  --foreground: var(--color-paper);
+  --surface: var(--color-lacquer-soft);
+  --border: var(--color-lacquer-line);
 }
 
 @theme inline {
@@ -12,17 +27,20 @@
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-border: var(--border);
+  --color-lacquer: var(--color-lacquer);
+  --color-lacquer-soft: var(--color-lacquer-soft);
+  --color-lacquer-line: var(--color-lacquer-line);
+  --color-vermilion: var(--color-vermilion);
+  --color-vermilion-deep: var(--color-vermilion-deep);
+  --color-gold: var(--color-gold);
+  --color-gold-soft: var(--color-gold-soft);
+  --color-paper: var(--color-paper);
+  --color-paper-dim: var(--color-paper-dim);
+  --color-ink: var(--color-ink);
+  --color-jade: var(--color-jade);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0b1120;
-    --foreground: #e2e8f0;
-    --surface: #0f172a;
-    --border: #1e293b;
-  }
+  --font-display: var(--font-cormorant);
 }
 
 body {
@@ -34,5 +52,60 @@ body {
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Seal-stamp badge — the recurring signature motif, replaces the old ribbon tag */
+  .seal-tag {
+    clip-path: polygon(
+      15% 0%, 85% 0%, 100% 15%, 100% 85%, 85% 100%, 15% 100%, 0% 85%, 0% 15%
+    );
+  }
+
+  /* Torn / deckle-edge bottom, used on paper-surface cards floating on the lacquer canvas */
+  .deckle-bottom {
+    clip-path: polygon(
+      0% 0%, 100% 0%, 100% 97%, 96% 100%, 90% 97%, 84% 100%, 78% 97%,
+      72% 100%, 66% 97%, 60% 100%, 54% 97%, 48% 100%, 42% 97%, 36% 100%,
+      30% 97%, 24% 100%, 18% 97%, 12% 100%, 6% 97%, 0% 100%
+    );
+  }
+
+  /* Ink-wash radial glow, used behind hero / CTA content */
+  .ink-wash {
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 0%, rgba(225, 68, 42, 0.16), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 100% 20%, rgba(201, 162, 39, 0.12), transparent 60%);
+  }
+
+  .brush-underline {
+    position: relative;
+  }
+  .brush-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.35em;
+    height: 0.4em;
+    width: 100%;
+    background: currentColor;
+    opacity: 0.9;
+    clip-path: path("M0,12 C 40,2 90,18 150,8 C 220,0 300,14 400,6 L400,20 C 300,26 220,16 150,22 C 90,28 40,18 0,24 Z");
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-rise {
+    animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

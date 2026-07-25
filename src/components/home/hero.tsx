@@ -1,47 +1,61 @@
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { BookCover } from "@/components/shop/book-cover";
-import { ShieldCheck, Star, Zap } from "lucide-react";
+import { ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { sampleBooks } from "@/lib/sample-data";
 
 export function Hero() {
   const showcase = sampleBooks.slice(0, 3);
 
   return (
-    <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-indigo-50 via-white to-white dark:border-slate-800 dark:from-indigo-950/40 dark:via-slate-950 dark:to-slate-950">
-      <Container className="grid gap-12 py-16 sm:py-24 lg:grid-cols-2 lg:items-center lg:py-28">
+    <section className="ink-wash relative overflow-hidden border-b border-gold/15 bg-lacquer">
+      <svg
+        className="pointer-events-none absolute -left-24 top-0 h-full w-[120%] opacity-[0.07]"
+        viewBox="0 0 800 600"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M-20 300 C 150 180, 250 420, 420 260 C 560 130, 650 340, 820 220"
+          stroke="var(--color-gold)"
+          strokeWidth="60"
+          strokeLinecap="round"
+        />
+      </svg>
+
+      <Container className="relative grid gap-12 py-16 sm:py-24 lg:grid-cols-2 lg:items-center lg:py-28">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700 dark:border-indigo-900 dark:bg-indigo-950 dark:text-indigo-300">
-            <Star className="h-3.5 w-3.5 fill-current" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-xs font-medium text-gold-soft">
+            <Sparkles className="h-3.5 w-3.5" />
             Trusted by 10,000+ readers worldwide
           </div>
 
-          <h1 className="mt-6 text-4xl font-bold tracking-tight text-balance text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
-            E-books worth staying up late for.
+          <h1 className="mt-6 font-display text-4xl font-semibold tracking-tight text-balance text-paper sm:text-5xl lg:text-6xl">
+            Stories that earn their ink.
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg text-slate-600 dark:text-slate-400">
+          <p className="mt-6 max-w-xl text-lg text-paper-dim">
             Curated business, technology, and fiction titles from writers who
-            know their craft. Get in touch and we&apos;ll help you find your
-            next read.
+            know their craft. Send an enquiry and we&apos;ll help you find
+            your next read — plus 15% off your first order.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <ButtonLink href="/contact" size="lg">
-              Get in Touch
+              Claim 15% Off
             </ButtonLink>
             <ButtonLink href="/testimonials" variant="secondary" size="lg">
               Read Reviews
             </ButtonLink>
           </div>
 
-          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-slate-600 dark:text-slate-400">
+          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-paper-dim">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-indigo-600" />
-              Secure, encrypted delivery
+              <ShieldCheck className="h-4 w-4 text-gold" />
+              Secure, encrypted enquiry form
             </div>
             <div className="flex items-center gap-2">
-              <Zap className="h-4 w-4 text-indigo-600" />
+              <Zap className="h-4 w-4 text-gold" />
               Instant, DRM-friendly download
             </div>
           </div>
@@ -57,7 +71,7 @@ export function Hero() {
                 title={book.title}
                 author={book.author}
                 palette={book.coverPalette}
-                className="shadow-xl ring-1 ring-black/5"
+                className="shadow-xl shadow-black/40"
               />
             </div>
           ))}

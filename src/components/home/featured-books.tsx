@@ -8,7 +8,7 @@ export function FeaturedBooks() {
   const featured = sampleBooks.filter((book) => book.isFeatured).slice(0, 4);
 
   return (
-    <section className="bg-slate-50 py-20 sm:py-28 dark:bg-slate-900/40">
+    <section className="bg-lacquer-soft py-20 sm:py-28">
       <Container>
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading

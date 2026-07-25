@@ -1,14 +1,15 @@
 import { cn } from "@/lib/utils";
 
-const palettes = [
-  "from-indigo-500 to-violet-600",
-  "from-amber-500 to-orange-600",
-  "from-emerald-500 to-teal-600",
-  "from-rose-500 to-pink-600",
-  "from-sky-500 to-blue-600",
-  "from-fuchsia-500 to-purple-600",
-  "from-lime-500 to-emerald-600",
-  "from-orange-500 to-red-600",
+// Spine-stripe colors — lacquer-bound volumes on a scholar's shelf.
+const spines = [
+  "#a82f1c", // deep vermilion
+  "#c9a227", // seal gold
+  "#3f6259", // jade cloth
+  "#6b3f3f", // oxblood
+  "#8a6a2f", // bronze
+  "#2f4a47", // deep teal
+  "#b5542e", // burnt orange
+  "#5c4a2f", // umber
 ];
 
 export function BookCover({
@@ -22,24 +23,33 @@ export function BookCover({
   palette?: number;
   className?: string;
 }) {
-  const gradient = palettes[palette % palettes.length];
+  const spine = spines[palette % spines.length];
 
   return (
     <div
       className={cn(
-        "flex aspect-[2/3] w-full flex-col justify-between rounded-lg bg-gradient-to-br p-4 shadow-inner",
-        gradient,
+        "relative flex aspect-[2/3] w-full flex-col justify-between overflow-hidden rounded-sm bg-paper pl-5 pr-4 py-4 shadow-[inset_0_0_0_1px_rgba(23,19,15,0.08)]",
         className
       )}
     >
-      <p className="text-[10px] font-semibold uppercase tracking-widest text-white/70">
-        Inkwell
+      <span
+        className="absolute inset-y-0 left-0 w-2.5"
+        style={{ backgroundColor: spine }}
+        aria-hidden="true"
+      />
+      <p className="text-[10px] font-semibold uppercase tracking-widest text-ink/50">
+        Vermilion Press
       </p>
       <div>
-        <p className="text-balance text-lg font-bold leading-tight text-white">
+        <p className="text-balance font-display text-lg leading-tight font-semibold text-ink">
           {title}
         </p>
-        <p className="mt-2 text-xs font-medium text-white/80">{author}</p>
+        <p
+          className="mt-2 text-[11px] font-medium tracking-wide uppercase"
+          style={{ color: spine }}
+        >
+          {author}
+        </p>
       </div>
     </div>
   );

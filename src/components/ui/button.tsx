@@ -4,13 +4,13 @@ import { type ComponentProps } from "react";
 
 const variants = {
   primary:
-    "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:outline-indigo-600 shadow-sm",
+    "bg-vermilion text-paper hover:bg-vermilion-deep shadow-sm shadow-vermilion/20 font-semibold tracking-wide focus-visible:outline-vermilion",
   secondary:
-    "bg-white text-slate-900 border border-slate-300 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-100 dark:border-slate-700 dark:hover:bg-slate-800",
+    "bg-transparent text-paper border border-gold/40 hover:border-gold hover:bg-gold/10 font-medium focus-visible:outline-gold",
   accent:
-    "bg-amber-500 text-slate-950 hover:bg-amber-400 shadow-sm font-semibold",
+    "bg-gold text-ink hover:bg-gold-soft shadow-sm shadow-gold/20 font-semibold tracking-wide focus-visible:outline-gold",
   ghost:
-    "text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800",
+    "text-paper/80 hover:bg-paper/10 hover:text-paper focus-visible:outline-gold",
 };
 
 const sizes = {
@@ -26,7 +26,7 @@ type BaseProps = {
 };
 
 const baseClasses =
-  "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50 disabled:pointer-events-none";
+  "inline-flex items-center justify-center gap-2 rounded-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50 disabled:pointer-events-none";
 
 export function Button({
   variant = "primary",

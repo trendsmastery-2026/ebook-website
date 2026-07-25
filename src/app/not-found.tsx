@@ -4,12 +4,12 @@ import { BookX } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <Container className="flex flex-col items-center py-24 text-center">
-      <BookX className="h-10 w-10 text-slate-300 dark:text-slate-700" />
-      <h1 className="mt-4 text-3xl font-bold text-slate-900 dark:text-white">
+    <Container className="ink-wash flex flex-col items-center bg-lacquer py-24 text-center">
+      <BookX className="h-10 w-10 text-gold/50" />
+      <h1 className="mt-4 font-display text-3xl font-semibold text-paper">
         Page not found
       </h1>
-      <p className="mt-2 max-w-md text-slate-600 dark:text-slate-400">
+      <p className="mt-2 max-w-md text-paper-dim">
         The page you&apos;re looking for doesn&apos;t exist, or may have
         moved.
       </p>
@@ -17,7 +17,7 @@ export default function NotFound() {
         <ButtonLink href="/" variant="secondary">
           Go Home
         </ButtonLink>
-        <ButtonLink href="/contact">Get in Touch</ButtonLink>
+        <ButtonLink href="/contact">Claim 15% Off</ButtonLink>
       </div>
     </Container>
   );

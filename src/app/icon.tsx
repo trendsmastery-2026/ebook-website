@@ -14,15 +14,16 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #4f46e5, #7c3aed)",
+          background: "#e1442a",
+          border: "2px solid #efe6d3",
           borderRadius: 6,
-          color: "white",
-          fontSize: 20,
+          color: "#efe6d3",
+          fontSize: 18,
           fontWeight: 700,
-          fontFamily: "sans-serif",
+          fontFamily: "serif",
         }}
       >
-        I
+        V
       </div>
     ),
     { ...size }

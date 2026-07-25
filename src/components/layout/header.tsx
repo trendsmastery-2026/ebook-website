@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { BookOpen } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { ButtonLink } from "@/components/ui/button";
 import { MobileMenu } from "@/components/layout/mobile-menu";
+import { SealMark } from "@/components/ui/seal-mark";
 
 const navLinks = [
   { href: "/testimonials", label: "Testimonials" },
@@ -12,11 +12,11 @@ const navLinks = [
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/80 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/80 relative">
+    <header className="sticky top-0 z-40 border-b border-gold/15 bg-lacquer/90 backdrop-blur-sm">
       <Container className="flex h-16 items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 font-bold text-lg">
-          <BookOpen className="h-6 w-6 text-indigo-600" />
-          <span>Inkwell</span>
+        <Link href="/" className="flex items-center gap-2.5 font-display text-xl font-semibold text-paper">
+          <SealMark />
+          <span>Vermilion Press</span>
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
@@ -24,7 +24,7 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+              className="text-sm font-medium text-paper-dim transition-colors hover:text-paper"
             >
               {link.label}
             </Link>
@@ -33,7 +33,7 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <ButtonLink href="/contact" size="sm" className="hidden sm:inline-flex">
-            Get in Touch
+            Claim 15% Off
           </ButtonLink>
           <MobileMenu />
         </div>

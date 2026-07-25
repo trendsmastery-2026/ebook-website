@@ -23,28 +23,22 @@ export function TestimonialCard({
             key={i}
             className={cn(
               "h-4 w-4",
-              i < rating
-                ? "fill-amber-400 text-amber-400"
-                : "text-slate-200 dark:text-slate-700"
+              i < rating ? "fill-gold text-gold" : "text-ink/15"
             )}
           />
         ))}
       </div>
-      <p className="mt-4 flex-1 text-slate-700 dark:text-slate-300">
-        &ldquo;{quote}&rdquo;
-      </p>
+      <p className="mt-4 flex-1 text-ink/80">&ldquo;{quote}&rdquo;</p>
       <div className="mt-6 flex items-center gap-3">
         <div
           aria-hidden
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-100 font-semibold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-vermilion/10 font-display font-semibold text-vermilion"
         >
           {name.charAt(0)}
         </div>
         <div>
-          <p className="text-sm font-semibold text-slate-900 dark:text-white">
-            {name}
-          </p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">{title}</p>
+          <p className="text-sm font-semibold text-ink">{name}</p>
+          <p className="text-xs text-ink/50">{title}</p>
         </div>
       </div>
     </Card>

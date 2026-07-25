@@ -138,7 +138,7 @@ export const sampleTestimonials = [
     name: "Sofia Arenas",
     title: "Independent Consultant",
     quote:
-      "Systems Over Willpower actually changed how I plan my week. Inkwell's recommendations are shockingly on point.",
+      "Systems Over Willpower actually changed how I plan my week. Vermilion Press's recommendations are shockingly on point.",
     rating: 5,
   },
   {

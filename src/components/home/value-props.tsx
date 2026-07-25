@@ -35,7 +35,7 @@ export function ValueProps() {
     <section className="py-20 sm:py-28">
       <Container>
         <SectionHeading
-          eyebrow="Why Inkwell"
+          eyebrow="Why Vermilion Press"
           title="Built for readers who buy online every day"
           description="The same trust signals and polish you expect from a world-class checkout — applied to books."
         />
@@ -43,15 +43,11 @@ export function ValueProps() {
         <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {props.map(({ icon: Icon, title, description }) => (
             <Card key={title} className="p-6">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 dark:bg-indigo-950">
-                <Icon className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
+              <div className="flex h-11 w-11 items-center justify-center rounded-sm bg-vermilion/10">
+                <Icon className="h-5 w-5 text-vermilion" />
               </div>
-              <h3 className="mt-4 font-semibold text-slate-900 dark:text-white">
-                {title}
-              </h3>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                {description}
-              </p>
+              <h3 className="mt-4 font-semibold text-ink">{title}</h3>
+              <p className="mt-2 text-sm text-ink/60">{description}</p>
             </Card>
           ))}
         </div>

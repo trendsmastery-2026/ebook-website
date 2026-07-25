@@ -1,23 +1,23 @@
 import { Container } from "@/components/ui/container";
-import { CreditCard, Download, RefreshCw, ShieldCheck } from "lucide-react";
+import { Clock, Download, Percent, ShieldCheck } from "lucide-react";
 
 const badges = [
-  { icon: ShieldCheck, label: "256-bit SSL Encryption" },
-  { icon: CreditCard, label: "Secure Payments via Stripe" },
+  { icon: ShieldCheck, label: "Encrypted Enquiry Form" },
+  { icon: Percent, label: "15% Off Your First Order" },
   { icon: Download, label: "Instant Digital Delivery" },
-  { icon: RefreshCw, label: "14-Day Money-Back Guarantee" },
+  { icon: Clock, label: "Real Replies Within 1 Hour" },
 ];
 
 export function TrustBadges() {
   return (
-    <div className="border-b border-slate-200 bg-slate-50 py-6 dark:border-slate-800 dark:bg-slate-900/50">
+    <div className="border-b border-gold/10 bg-lacquer-soft py-6">
       <Container className="grid grid-cols-2 gap-6 sm:grid-cols-4">
         {badges.map(({ icon: Icon, label }) => (
           <div
             key={label}
-            className="flex items-center justify-center gap-2 text-center text-sm font-medium text-slate-600 dark:text-slate-400"
+            className="flex items-center justify-center gap-2 text-center text-sm font-medium text-paper-dim"
           >
-            <Icon className="h-4 w-4 shrink-0 text-indigo-600" />
+            <Icon className="h-4 w-4 shrink-0 text-gold" />
             <span>{label}</span>
           </div>
         ))}
