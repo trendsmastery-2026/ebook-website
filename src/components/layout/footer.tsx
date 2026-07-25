@@ -4,27 +4,11 @@ import { Container } from "@/components/ui/container";
 
 const columns = [
   {
-    title: "Shop",
-    links: [
-      { href: "/shop", label: "All Books" },
-      { href: "/shop?category=BUSINESS", label: "Business" },
-      { href: "/shop?category=TECHNOLOGY", label: "Technology" },
-      { href: "/shop?category=FICTION", label: "Fiction" },
-    ],
-  },
-  {
     title: "Company",
     links: [
       { href: "/about", label: "About Us" },
       { href: "/testimonials", label: "Testimonials" },
       { href: "/contact", label: "Contact" },
-    ],
-  },
-  {
-    title: "Account",
-    links: [
-      { href: "/account", label: "My Library" },
-      { href: "/account/login", label: "Sign In" },
     ],
   },
 ];
@@ -67,7 +51,6 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-8 text-sm text-slate-500 dark:border-slate-800 sm:flex-row">
           <p>© {new Date().getFullYear()} Inkwell. All rights reserved.</p>
-          <p>Secure checkout powered by Stripe</p>
         </div>
       </Container>
     </footer>
