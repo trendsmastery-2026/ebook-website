@@ -3,7 +3,9 @@
 A static e-book storefront built with Next.js (App Router, TypeScript) and
 Tailwind CSS, deployed to GitHub Pages as a static export. Ink-brush/wuxia
 visual identity, an enquiry form (via FormSubmit) as the primary lead
-magnet — new visitors are offered 15% off for sending an enquiry.
+magnet — new visitors are offered 15% off for sending an enquiry. A
+floating WhatsApp widget offers click-to-chat with suggested queries on
+every page.
 
 ## Live site
 
@@ -24,8 +26,8 @@ Book data is sample content in `src/lib/sample-data.ts`.
 
 - `/` — hero, trust badges, featured books, how-it-works, testimonial teaser, CTA banner
 - `/about`
-- `/contact` — enquiry form, reveals a 15% welcome code on submit
-- `/contact/thank-you`
+- `/contact` — enquiry form with client-side required-field validation, reveals a 15% welcome code on submit
+- `/contact/thank-you` — speaks a confirmation message via the Web Speech API (female voice, where available)
 - `/testimonials` — includes `Review`/`AggregateRating` structured data
 - `/privacy`
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/container";
 import { Card } from "@/components/ui/card";
 import { ButtonLink } from "@/components/ui/button";
+import { ThankYouVoice } from "@/components/contact/thank-you-voice";
 import { CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default function ContactThankYouPage() {
   return (
     <div className="ink-wash flex min-h-[70vh] items-center bg-lacquer py-16 sm:py-24">
       <Container>
+        <ThankYouVoice />
         <Card className="mx-auto flex max-w-md flex-col items-center gap-4 p-8 text-center">
           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-vermilion/10">
             <CheckCircle2 className="h-6 w-6 text-vermilion" />
