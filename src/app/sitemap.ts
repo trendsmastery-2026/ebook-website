@@ -3,6 +3,10 @@ import { prisma } from "@/lib/prisma";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
+// Rendered per-request rather than at build time — the catalog changes
+// independently of deploys, and this avoids requiring a DB connection at build time.
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const books = await prisma.book.findMany({
     where: { isPublished: true },

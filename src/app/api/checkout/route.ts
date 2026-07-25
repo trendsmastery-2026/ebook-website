@@ -4,6 +4,13 @@ import { prisma } from "@/lib/prisma";
 import { stripe } from "@/lib/stripe";
 
 export async function POST(request: Request) {
+  if (!stripe) {
+    return NextResponse.json(
+      { error: "Payments are not configured yet. Please try again later." },
+      { status: 503 }
+    );
+  }
+
   const bookIds = await getCartBookIds();
 
   if (bookIds.length === 0) {

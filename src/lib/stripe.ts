@@ -1,11 +1,14 @@
 import Stripe from "stripe";
 
-const globalForStripe = globalThis as unknown as { stripe: Stripe | undefined };
+const globalForStripe = globalThis as unknown as { stripe: Stripe | null | undefined };
 
-export const stripe =
-  globalForStripe.stripe ??
-  new Stripe(process.env.STRIPE_SECRET_KEY as string, {
+function createClient() {
+  if (!process.env.STRIPE_SECRET_KEY) return null;
+  return new Stripe(process.env.STRIPE_SECRET_KEY, {
     appInfo: { name: "Inkwell" },
   });
+}
+
+export const stripe = globalForStripe.stripe ?? createClient();
 
 if (process.env.NODE_ENV !== "production") globalForStripe.stripe = stripe;
