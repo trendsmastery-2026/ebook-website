@@ -17,7 +17,7 @@ export default function NotFound() {
         <ButtonLink href="/" variant="secondary">
           Go Home
         </ButtonLink>
-        <ButtonLink href="/shop">Browse Books</ButtonLink>
+        <ButtonLink href="/contact">Get in Touch</ButtonLink>
       </div>
     </Container>
   );

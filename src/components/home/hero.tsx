@@ -22,13 +22,13 @@ export function Hero() {
 
           <p className="mt-6 max-w-xl text-lg text-slate-600 dark:text-slate-400">
             Curated business, technology, and fiction titles from writers who
-            know their craft. Secure checkout, instant download, read on any
-            device — forever.
+            know their craft. Get in touch and we&apos;ll help you find your
+            next read.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <ButtonLink href="/shop" size="lg">
-              Browse the Collection
+            <ButtonLink href="/contact" size="lg">
+              Get in Touch
             </ButtonLink>
             <ButtonLink href="/testimonials" variant="secondary" size="lg">
               Read Reviews
@@ -38,7 +38,7 @@ export function Hero() {
           <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-slate-600 dark:text-slate-400">
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-indigo-600" />
-              Secure Stripe checkout
+              Secure, encrypted delivery
             </div>
             <div className="flex items-center gap-2">
               <Zap className="h-4 w-4 text-indigo-600" />

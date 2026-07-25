@@ -17,8 +17,8 @@ export function FeaturedBooks() {
             title="Featured this month"
             description="Hand-picked titles our readers keep coming back for."
           />
-          <ButtonLink href="/shop" variant="secondary">
-            View all books
+          <ButtonLink href="/contact" variant="secondary">
+            Enquire About a Title
           </ButtonLink>
         </div>
 

@@ -3,19 +3,14 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ButtonLink } from "@/components/ui/button";
 import { TestimonialCard } from "@/components/testimonials/testimonial-card";
-import { prisma } from "@/lib/prisma";
+import { sampleTestimonials } from "@/lib/sample-data";
 
 export const metadata: Metadata = {
   title: "Testimonials",
   description: "See what readers are saying about their Inkwell purchases.",
 };
 
-export default async function TestimonialsPage() {
-  const testimonials = await prisma.testimonial.findMany({
-    where: { isPublished: true },
-    orderBy: { displayOrder: "asc" },
-  });
-
+export default function TestimonialsPage() {
   return (
     <Container className="py-12 sm:py-16">
       <SectionHeading
@@ -25,11 +20,11 @@ export default async function TestimonialsPage() {
       />
 
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {testimonials.map((t) => (
+        {sampleTestimonials.map((t) => (
           <TestimonialCard
-            key={t.id}
-            name={t.authorName}
-            title={t.authorTitle}
+            key={t.name}
+            name={t.name}
+            title={t.title}
             quote={t.quote}
             rating={t.rating}
           />
@@ -38,10 +33,10 @@ export default async function TestimonialsPage() {
 
       <div className="mt-16 text-center">
         <p className="text-slate-600 dark:text-slate-400">
-          Ready to find your next book?
+          Have a question about a title?
         </p>
-        <ButtonLink href="/shop" className="mt-4">
-          Browse the Collection
+        <ButtonLink href="/contact" className="mt-4">
+          Get in Touch
         </ButtonLink>
       </div>
     </Container>
