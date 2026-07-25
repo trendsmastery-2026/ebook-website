@@ -7,6 +7,8 @@ Tailwind CSS, deployed to GitHub Pages as a static export.
 
 https://trendsmastery-2026.github.io/ebook-website/
 
+![Homepage screenshot](public/screenshots/homepage.png)
+
 ## Stack
 
 - **Framework:** Next.js 16 (App Router, TypeScript), static export (`output: "export"`)
